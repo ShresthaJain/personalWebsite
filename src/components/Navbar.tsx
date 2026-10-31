@@ -23,6 +23,10 @@ export default function Navbar() {
           Experience
         </Link>
 
+        <Link href="/interests" className="hover:text-[#1F6F50]">
+          Interests
+        </Link>
+
         <Link href="/resume" className="hover:text-[#1F6F50]">
           Resume
         </Link>

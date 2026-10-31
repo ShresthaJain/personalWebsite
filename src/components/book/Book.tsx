@@ -11,6 +11,7 @@ const chapters = [
   ["About", "/about"],
   ["Experience", "/experience"],
   ["Projects", "/projects"],
+  ["Interests", "/interests"],
   ["Resume", "/resume"],
   ["Contact", "/contact"],
 ] as const;

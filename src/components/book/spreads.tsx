@@ -1,9 +1,14 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { display } from "@/lib/fonts";
 import { experiences } from "@/data/experiences";
 import { projects } from "@/data/projects";
 
 export type Spread = { path: string; left: ReactNode; right: ReactNode };
+
+// Image assets in public/images.
+const DRFIRST_IMAGE = "/images/drfirst_logo.webp";
+const SOFTBALL_IMAGE = "/images/softball.png";
 
 const soft = { fontVariationSettings: '"SOFT" 100, "WONK" 1' };
 
@@ -45,20 +50,53 @@ const Body = ({ children }: { children: ReactNode }) => (
 );
 const link = "text-[1.5em] font-medium underline decoration-[#FF3D8B] decoration-[3px] underline-offset-[0.25em]";
 
+// Combine the teaching roles here so the original experience data stays reusable.
+const isTeachingRole = (experience: (typeof experiences)[number]) =>
+  /teaching assistant|\b(?:head\s+)?ta\b/i.test(experience.role);
+
+const teachingRoles = experiences.filter(isTeachingRole);
+const bookExperiences = experiences.filter((experience) => !isTeachingRole(experience));
+
+if (teachingRoles.length > 0) {
+  const combinedTeachingRole = {
+    ...teachingRoles[0],
+    role: "Head TA & Teaching Assistant",
+    date: [...new Set(teachingRoles.map((experience) => experience.date))].join(" · "),
+    description: "I lead a team of 30+ teaching assistants supporting first-year and transfer students in Georgia Tech’s College of Computing.",
+    bullets: [
+      "Coordinate workshops and small-group mentoring for students finding their footing in computer science.",
+      "Work with faculty to update assignments and introduce thoughtful use of emerging AI tools.",
+      "Ran 5 workshops per semester on topics including debugging and choosing a CS concentration.",
+      "Facilitated 10 networking sessions connecting 20+ CS majors across class years.",
+      "Gave 30 students detailed feedback across 12 assignments, with clear next steps for improvement.",
+    ],
+  };
+  // Place teaching immediately after the internship (or first if none is listed).
+  const internshipIndex = bookExperiences.findIndex((experience) =>
+    /\bintern(?:ship)?\b/i.test(`${experience.role} ${experience.company}`),
+  );
+  bookExperiences.splice(internshipIndex + 1, 0, combinedTeachingRole);
+}
+
 function Cover() {
   return (
-    <div className="relative flex h-full w-full flex-col justify-between bg-[#0F4A33] p-[9%] text-[#FFC2DC]">
+    <div className="relative flex h-full w-full flex-col gap-[6%] bg-[#0F4A33] p-[8%] text-[#FFC2DC]">
       <span
-        className="absolute right-[12%] top-0 h-[22%] w-[7%] bg-[#FF3D8B] [clip-path:polygon(0_0,100%_0,100%_100%,50%_82%,0_100%)]"
+        className="absolute right-[12%] top-0 z-10 h-[22%] w-[7%] bg-[#FF3D8B] [clip-path:polygon(0_0,100%_0,100%_100%,50%_82%,0_100%)]"
         aria-hidden
       />
-      <svg viewBox="0 0 120 120" className="w-[22%]" fill="none" stroke="#FF8FC2" strokeWidth="4" strokeLinecap="round" aria-hidden>
-        <path d="M60 110V50" />
-        <path d="M60 70C60 50 40 40 20 42c0 20 18 32 40 28Z" />
-        <path d="M60 52C60 34 78 24 98 26c0 20-18 30-38 26Z" />
-      </svg>
+      <div className="relative min-h-0 w-[88%] flex-1 self-center overflow-hidden rounded-[0.6em] border-[0.22em] border-[#FFC2DC] shadow-[0_0_0_0.16em_#0F4A33,0_0_0_0.22em_#FFC2DC]">
+        <Image
+          src="/images/cover_img.png"
+          alt="Shrestha Jain beneath cherry blossoms by the water"
+          fill
+          priority
+          sizes="(max-width: 768px) 80vw, 40vw"
+          className="object-cover object-[50%_45%]"
+        />
+      </div>
       <div>
-        <p className={`${display.className} text-[5em] font-bold leading-[0.88] tracking-tight`} style={soft}>
+        <p className={`${display.className} text-[4.2em] font-bold leading-[0.92] tracking-tight`} style={soft}>
           Shrestha Jain
         </p>
         <p className="mt-[5%] max-w-[22em] text-[1.15em] text-[#BEE3CD]">
@@ -104,7 +142,6 @@ export const spreads: Spread[] = [
             sports analytics. These experiences have helped me understand both the technical and practical sides of
             building software.
           </p>
-          <p>Outside of technology, I enjoy reading, rowing, and crochet.</p>
         </Body>
         <dl className="mt-[8%] space-y-[1.1em] border-t-2 border-[#FF3D8B] pt-[6%]">
           {[
@@ -161,19 +198,40 @@ export const spreads: Spread[] = [
   },
 
   // One spread per role
-  ...experiences.map((e) => ({
+  ...bookExperiences.map((e) => ({
     path: "/experience",
     left: (
       <>
         <Pill>{e.date}</Pill>
-        <div className="mt-[6%]"><H>{e.company}</H></div>
+        <div className="mt-[6%]"><H size={isTeachingRole(e) ? "2.2em" : "2.6em"}>{e.company}</H></div>
+        {/dr\s*first/i.test(e.company) && (
+          <div className="relative mt-[6%] h-[5em] w-[75%] rounded-[0.5em] bg-white">
+            <Image src={DRFIRST_IMAGE} alt="DrFirst logo" fill sizes="(max-width: 768px) 65vw, 30vw" className="object-contain p-[0.6em]" />
+          </div>
+        )}
         <Lede>{e.description}</Lede>
+        {isTeachingRole(e) && (
+          <div className="relative mt-[6%] h-[10em] w-full">
+            <Image
+              src="/images/buzz_img.png"
+              alt="Buzz, Georgia Tech’s mascot"
+              fill
+              sizes="(max-width: 768px) 80vw, 40vw"
+              className="object-contain"
+            />
+          </div>
+        )}
       </>
     ),
     right: (
       <>
-        <h3 className={`${display.className} text-[1.9em] font-semibold leading-tight`}>{e.role}</h3>
-        <Dots items={e.bullets} />
+        <h3 className={`${display.className} text-[1.9em] font-semibold leading-tight`}>
+          {isTeachingRole(e) ? "Teaching & leadership." : e.role}
+        </h3>
+        {isTeachingRole(e) && <p className="mt-[3%] text-[0.95em] font-semibold">Head TA & Teaching Assistant · College of Computing</p>}
+        <div className={isTeachingRole(e) ? "text-[0.95em] [&_ul]:space-y-[0.75em] [&_ul]:leading-[1.4]" : ""}>
+          <Dots items={e.bullets} />
+        </div>
       </>
     ),
   })),
@@ -190,6 +248,14 @@ export const spreads: Spread[] = [
         </div>
         <div className="mt-[6%]"><H size="2.3em">{p.title}</H></div>
         <Lede>{p.description}</Lede>
+        {/sj\s*global|consulting/i.test(p.title) && (
+          <a href="https://www.sjglobalconsulting.com/" target="_blank" rel="noopener noreferrer" className={`${link} mt-[6%] inline-block`}>Visit the website ↗</a>
+        )}
+        {/softball|pitch classif/i.test(p.title) && (
+          <div className="relative mt-[6%] h-[10em] w-full overflow-hidden rounded-[0.7em]">
+            <Image src={SOFTBALL_IMAGE} alt="Softball project" fill sizes="(max-width: 768px) 80vw, 40vw" className="object-cover" />
+          </div>
+        )}
       </>
     ),
     right: (
@@ -199,6 +265,58 @@ export const spreads: Spread[] = [
       </>
     ),
   })),
+
+  // Add a project spread only if the data does not already include this website.
+  ...(!projects.some((project) => /sj\s*global|consulting/i.test(project.title)) ? [{
+    path: "/projects",
+    left: (
+      <>
+        <Pill>Web development</Pill>
+        <div className="mt-[6%]"><H size="2.3em">SJ Global Consulting.</H></div>
+        <Lede>A consulting website I built, bringing together service information and ways for visitors to get in touch.</Lede>
+        <a href="https://www.sjglobalconsulting.com/" target="_blank" rel="noopener noreferrer" className={`${link} mt-[8%] inline-block`}>Visit the website ↗</a>
+      </>
+    ),
+    right: (
+      <>
+        <H size="2.1em">From an idea to a live website.</H>
+        <Body><p>This project brings my web development work into a real business setting. Explore the live site to see its pages and visitor experience.</p></Body>
+      </>
+    ),
+  }] : []),
+
+  // Interests has its own path, separate from About.
+  {
+    path: "/interests",
+    left: (
+      <>
+        <Pill>Beyond the screen</Pill>
+        <div className="mt-[6%]"><H>On the water.</H></div>
+        <Lede>I was on GT Crew (rowing) for a year where I got to learn a completely new sport I never would have the change to otherwise.</Lede>
+        <div className="relative mt-[6%] h-[12em] w-full overflow-hidden rounded-[0.8em] border-[0.15em] border-[#FF8FC2]">
+          <Image src="/images/rowing_img.jpg" alt="Rowing" fill sizes="(max-width: 768px) 80vw, 40vw" className="object-cover" />
+        </div>
+      </>
+    ),
+    right: (
+      <>
+        <H>Off the clock.</H>
+        <Body>
+          <p>Outside of technology, I love exploring new hobbies and continue old ones. I've been an avid reader since elementary school, and have recently learned how to crochet/knit. </p>
+        </Body>
+        <section className="mt-[8%] border-t-2 border-[#FF8FC2] pt-[6%]">
+          <h3 className={`${display.className} text-[1.8em] font-semibold`}>Reading</h3>
+          <p className="mt-[3%] leading-[1.5]">My favorite authors are Holly Jackson and RF Kuang, my favorite genre is high fantasy! 
+            As a true 2000's dystopian fan, I cannot wait for the new Sunrise on The Reaping movie!
+          </p>
+        </section>
+        <section className="mt-[8%] border-t-2 border-[#FF8FC2] pt-[6%]">
+          <h3 className={`${display.className} text-[1.8em] font-semibold`}>Crochet</h3>
+          <p className="mt-[3%] leading-[1.5]">I made the sweater vest in the cover photo and a bunch of smaller stuff. I keep agreeing to making things but have a problem with seeing them through (oops)!</p>
+        </section>
+      </>
+    ),
+  },
 
   // Resume
   {
@@ -221,7 +339,7 @@ export const spreads: Spread[] = [
       <>
         <h3 className={`${display.className} text-[1.9em] font-semibold leading-tight`}>Roles at a glance</h3>
         <ul className="mt-[6%] space-y-[1.2em]">
-          {experiences.map((e) => (
+          {bookExperiences.map((e) => (
             <li key={e.role + e.date} className="border-l-[3px] border-[#FF3D8B] pl-[1em]">
               <p className="font-semibold">{e.role}</p>
               <p className="opacity-75">{e.company}, {e.date}</p>

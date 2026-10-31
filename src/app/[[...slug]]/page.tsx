@@ -4,7 +4,7 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   return [
     { slug: [] },
-    ...["about", "experience", "projects", "resume", "contact"].map((s) => ({ slug: [s] })),
+    ...["about", "experience", "projects", "interests", "resume", "contact"].map((s) => ({ slug: [s] })),
   ];
 }
 

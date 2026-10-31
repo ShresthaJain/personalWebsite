@@ -1,16 +1,5 @@
 export const experiences = [
-  {
-    company: "Georgia Institute of Technology",
-    role: "Head Teaching Assistant, College of Computing",
-    date: "May 2026 – Present",
-    description:
-      "I lead a team of 30+ teaching assistants who support first-year and transfer students.",
-    bullets: [
-      "Coordinate workshops and small-group mentoring built around the questions new students actually have, from debugging habits to finding their footing in the major.",
-      "Partner with faculty to keep assignments current and tied to what industry expects, so class work looks like the work students will do after it.",
-      "Bring emerging AI tools into course material, teaching students to use them thoughtfully while still building the fundamentals underneath.",
-    ],
-  },
+  
   {
     company: "DrFirst",
     role: "Talent Acquisition Intern, Technical Track",
@@ -21,6 +10,18 @@ export const experiences = [
       "Built Claude-based tooling to screen resumes at scale, limiting evaluation strictly to skills-based criteria and making no automated hiring decisions, so people stay in charge of every outcome.",
       "Developed recruiting automations, including a LinkedIn candidate-sourcing tool that combines Playwright with Claude for Chrome to find and organize candidates.",
       "Conducted technical screening calls with candidates across experience levels, assessing fit for engineering roles and giving the hiring team an early, clearer picture.",
+    ],
+  },
+  {
+    company: "Georgia Institute of Technology",
+    role: "Head Teaching Assistant, College of Computing",
+    date: "May 2026 – Present",
+    description:
+      "I lead a team of 30+ teaching assistants who support first-year and transfer students.",
+    bullets: [
+      "Coordinate workshops and small-group mentoring built around the questions new students actually have, from debugging habits to finding their footing in the major.",
+      "Partner with faculty to keep assignments current and tied to what industry expects, so class work looks like the work students will do after it.",
+      "Bring emerging AI tools into course material, teaching students to use them thoughtfully while still building the fundamentals underneath.",
     ],
   },
   {
