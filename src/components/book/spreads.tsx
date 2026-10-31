@@ -4,7 +4,12 @@ import { display } from "@/lib/fonts";
 import { experiences } from "@/data/experiences";
 import { projects } from "@/data/projects";
 
-export type Spread = { path: string; left: ReactNode; right: ReactNode };
+export type Spread = {
+  path: string;
+  title?: string;
+  left: ReactNode;
+  right: ReactNode;
+};
 
 // Image assets in public/images.
 const DRFIRST_IMAGE = "/images/drfirst_logo.webp";
@@ -78,7 +83,10 @@ if (teachingRoles.length > 0) {
   bookExperiences.splice(internshipIndex + 1, 0, combinedTeachingRole);
 }
 
+
+
 function Cover() {
+  
   return (
     <div className="relative flex h-full w-full flex-col gap-[6%] bg-[#0F4A33] p-[8%] text-[#FFC2DC]">
       <span
@@ -199,7 +207,8 @@ export const spreads: Spread[] = [
 
   // One spread per role
   ...bookExperiences.map((e) => ({
-    path: "/experience",
+  path: "/experience",
+  title: e.company + " — " + e.role,
     left: (
       <>
         <Pill>{e.date}</Pill>
@@ -238,7 +247,8 @@ export const spreads: Spread[] = [
 
   // One spread per project
   ...projects.map((p) => ({
-    path: "/projects",
+  path: "/projects",
+  title: p.title,
     left: (
       <>
         <div className="flex flex-wrap gap-[0.5em]">
@@ -269,6 +279,7 @@ export const spreads: Spread[] = [
   // Add a project spread only if the data does not already include this website.
   ...(!projects.some((project) => /sj\s*global|consulting/i.test(project.title)) ? [{
     path: "/projects",
+    title: "SJ Global Consulting",
     left: (
       <>
         <Pill>Web development</Pill>
@@ -292,7 +303,7 @@ export const spreads: Spread[] = [
       <>
         <Pill>Beyond the screen</Pill>
         <div className="mt-[6%]"><H>On the water.</H></div>
-        <Lede>I was on GT Crew (rowing) for a year where I got to learn a completely new sport I never would have the change to otherwise.</Lede>
+        <Lede>I was on GT Crew (rowing) for a year where I got to learn a completely new sport I never would have the chance to otherwise.</Lede>
         <div className="relative mt-[6%] h-[12em] w-full overflow-hidden rounded-[0.8em] border-[0.15em] border-[#FF8FC2]">
           <Image src="/images/rowing_img.jpg" alt="Rowing" fill sizes="(max-width: 768px) 80vw, 40vw" className="object-cover" />
         </div>
